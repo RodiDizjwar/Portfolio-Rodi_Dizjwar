@@ -1,3 +1,101 @@
+let cardDays = document.getElementById("card-days");
+let cardGaming = document.getElementById("card-gaming");
+let cardPizza = document.getElementById("card-pizza");
+let cardMusic = document.getElementById("card-music");
+
+if (cardDays !== null) {
+    let birthYear = 2008;
+    let currentYearWrapped = new Date().getFullYear();
+    let age = currentYearWrapped - birthYear;
+
+    let totalDays = age * 365;
+    let gamingHours = age * 120;
+    let pizzasEaten = age * 24;
+    let musicHours = age * 210;
+
+    document.getElementById("answer-days").innerHTML = totalDays + " dagen oud";
+    document.getElementById("answer-gaming").innerHTML = "± " + gamingHours + " uur gegamed";
+    document.getElementById("answer-pizza").innerHTML = pizzasEaten + " pizza's gegeten";
+    document.getElementById("answer-music").innerHTML = "± " + musicHours + " uur muziek";
+
+    let openedCards = 0;
+    let daysOpened = false;
+    let gamingOpened = false;
+    let pizzaOpened = false;
+    let musicOpened = false;
+
+    function checkAllCards() {
+        if (openedCards === 4) {
+            document.getElementById("wrapped-end").innerHTML = "Dat was mijn leven in getallen! 🎉";
+        }
+    }
+
+    function showDays() {
+        document.getElementById("answer-days").style.display = "block";
+        if (daysOpened === false) {
+            daysOpened = true;
+            openedCards = openedCards + 1;
+            checkAllCards();
+        }
+    }
+
+    function showGaming() {
+        document.getElementById("answer-gaming").style.display = "block";
+        if (gamingOpened === false) {
+            gamingOpened = true;
+            openedCards = openedCards + 1;
+            checkAllCards();
+        }
+    }
+
+    function showPizza() {
+        document.getElementById("answer-pizza").style.display = "block";
+        if (pizzaOpened === false) {
+            pizzaOpened = true;
+            openedCards = openedCards + 1;
+            checkAllCards();
+        }
+    }
+
+    function showMusic() {
+        document.getElementById("answer-music").style.display = "block";
+        if (musicOpened === false) {
+            musicOpened = true;
+            openedCards = openedCards + 1;
+            checkAllCards();
+        }
+    }
+
+    cardDays.addEventListener("click", showDays);
+    cardGaming.addEventListener("click", showGaming);
+    cardPizza.addEventListener("click", showPizza);
+    cardMusic.addEventListener("click", showMusic);
+
+    let allCards = [cardDays, cardGaming, cardPizza, cardMusic];
+    for (let i = 0; i < allCards.length; i++) {
+        allCards[i].addEventListener("mouseover", function() {
+            allCards[i].style.transform = "scale(1.05)";
+        });
+        allCards[i].addEventListener("mouseout", function() {
+            allCards[i].style.transform = "scale(1)";
+        });
+    }
+}
+
+let logoTitle = document.getElementById("main-title");
+let logoClicks = 0;
+if (logoTitle) {
+    logoTitle.style.cursor = "pointer";
+    logoTitle.addEventListener("click", function() {
+        logoClicks = logoClicks + 1;
+        if (logoClicks === 5) {
+            document.body.style.backgroundColor = "#f43f5e";
+            document.getElementById("header").style.backgroundColor = "#10b981";
+            logoTitle.innerHTML = "🥳 PARTY MODE GEACTIVEERD!";
+        }
+    });
+}
+
 let menuButton = document.getElementById("menu-button");
 let menu = document.getElementById("menu");
 let menuOpen = false;
