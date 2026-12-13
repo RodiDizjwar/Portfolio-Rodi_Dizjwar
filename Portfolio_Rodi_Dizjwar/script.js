@@ -1,3 +1,32 @@
+let menuButton = document.getElementById("menu-button");
+let menu = document.getElementById("menu");
+let menuOpen = false;
+
+function toggleMenu() {
+    if (menuOpen === false) {
+        menu.classList.add("open");
+        menuButton.innerHTML = "✕";
+        menuOpen = true;
+    } else {
+        menu.classList.remove("open");
+        menuButton.innerHTML = "☰";
+        menuOpen = false;
+    }
+}
+
+if (menuButton && menu) {
+    menuButton.addEventListener("click", toggleMenu);
+
+    let menuLinks = menu.querySelectorAll("a");
+    for (let i = 0; i < menuLinks.length; i++) {
+        menuLinks[i].addEventListener("click", function() {
+            menu.classList.remove("open");
+            menuButton.innerHTML = "☰";
+            menuOpen = false;
+        });
+    }
+}
+
 let isDark = false;
 let clickCount = 0;
 

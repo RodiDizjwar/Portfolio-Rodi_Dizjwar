@@ -11,17 +11,22 @@
 <body>
 
     <div id="header" class="top">
-        <h1 id="main-title">Goedemorgen! Welkom op mijn portfolio.</h1>
-        <div class="navigatie">
-            <a href="#overmij">Over mij</a>
-            <a href="#interview">Interview</a>
-            <a href="#vakken">Vakken & Video</a>
-            <a href="#projecten">Projecten</a>
-            <a href="blog.html">Blog</a>
-            <a href="#contact">Contact</a>
-            <button id="theme-button" type="button" onclick="toggleTheme()">🌙 Dark</button>
-            <button id="secret-button" type="button" onclick="gamerTheme()" title="Geheim thema">🎮</button>
+        <div class="header-bar">
+            <h1 id="main-title">Goedemorgen! Welkom op mijn portfolio.</h1>
+            <button id="menu-button" type="button">☰</button>
         </div>
+        <nav>
+            <ul id="menu" class="navigatie">
+                <li><a href="#overmij">Over mij</a></li>
+                <li><a href="#interview">Interview</a></li>
+                <li><a href="#vakken">Vakken & Video</a></li>
+                <li><a href="#projecten">Projecten</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button id="theme-button" type="button" onclick="toggleTheme()">🌙 Dark</button></li>
+                <li><button id="secret-button" type="button" onclick="gamerTheme()" title="Geheim thema">🎮</button></li>
+            </ul>
+        </nav>
         <p id="theme-message"></p>
     </div>
 
