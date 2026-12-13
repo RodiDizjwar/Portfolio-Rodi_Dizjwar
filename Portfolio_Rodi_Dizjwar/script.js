@@ -5,6 +5,21 @@ if (readingTimeElement) {
     readingTimeElement.innerHTML = readingTime + " min lezen";
 }
 
+let currentYear = new Date().getFullYear();
+let myName = "Rodi Dizjwar";
+
+let codingDays = 14;
+let linesPerDay = 85;
+let totalLines = codingDays * linesPerDay;
+
+let energyPerDay = 0.6;
+let totalEnergy = Math.round(codingDays * energyPerDay);
+
+let footerText = document.getElementById("footer-text");
+if (footerText) {
+    footerText.innerHTML = "&copy; " + currentYear + " " + myName + " &middot; Gebouwd met " + totalLines + " regels code, " + totalEnergy + " blikjes drinken en 0 keer rage-quit.";
+}
+
 function acceptCookies() {
     document.getElementById("cookie-banner").style.display = "none";
 }
