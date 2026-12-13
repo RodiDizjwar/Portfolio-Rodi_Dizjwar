@@ -1,3 +1,63 @@
+let isDark = false;
+let clickCount = 0;
+
+function lightMode() {
+    document.body.style.backgroundColor = "#f1f5f9";
+    document.body.style.color = "#0f172a";
+    document.getElementById("main-title").innerHTML = "Goedemorgen! Welkom op mijn portfolio.";
+    let cards = document.querySelectorAll(".introstuk, .interviewstuk, .kolom, .kaart, .contactstuk");
+    for (let i = 0; i < cards.length; i++) {
+        cards[i].style.backgroundColor = "#ffffff";
+        cards[i].style.color = "#0f172a";
+    }
+}
+
+function darkMode() {
+    document.body.style.backgroundColor = "#0f172a";
+    document.body.style.color = "#ffffff";
+    document.getElementById("main-title").innerHTML = "Welkom in gamer mode.";
+    let cards = document.querySelectorAll(".introstuk, .interviewstuk, .kolom, .kaart, .contactstuk");
+    for (let i = 0; i < cards.length; i++) {
+        cards[i].style.backgroundColor = "#1e293b";
+        cards[i].style.color = "#ffffff";
+    }
+}
+
+function gamerTheme() {
+    document.body.style.backgroundColor = "#14092a";
+    document.body.style.color = "#22d3ee";
+    document.getElementById("main-title").innerHTML = "🎮 Cyberpunk Gamer Mode geactiveerd!";
+    let cards = document.querySelectorAll(".introstuk, .interviewstuk, .kolom, .kaart, .contactstuk");
+    for (let i = 0; i < cards.length; i++) {
+        cards[i].style.backgroundColor = "#241147";
+        cards[i].style.color = "#f472b6";
+    }
+}
+
+function toggleTheme() {
+    let themeButton = document.getElementById("theme-button");
+    let themeMessage = document.getElementById("theme-message");
+
+    if (isDark === false) {
+        darkMode();
+        isDark = true;
+        themeButton.innerHTML = "☀️ Light";
+    } else {
+        lightMode();
+        isDark = false;
+        themeButton.innerHTML = "🌙 Dark";
+    }
+
+    clickCount = clickCount + 1;
+
+    if (clickCount >= 20) {
+        themeMessage.innerHTML = "Oke, je zit vast als NPC. Disco mode geactiveerd. 🪩";
+        document.body.style.backgroundColor = "#ec4899";
+    } else if (clickCount >= 10) {
+        themeMessage.innerHTML = "Bro, kies gewoon. 🙄";
+    }
+}
+
 let greetingElement = document.getElementById("greeting");
 let headerElement = document.getElementById("header");
 

@@ -11,7 +11,7 @@
 <body>
 
     <div id="header" class="top">
-        <h1>Portfolio van Rodi Dizjwar</h1>
+        <h1 id="main-title">Goedemorgen! Welkom op mijn portfolio.</h1>
         <div class="navigatie">
             <a href="#overmij">Over mij</a>
             <a href="#interview">Interview</a>
@@ -19,7 +19,10 @@
             <a href="#projecten">Projecten</a>
             <a href="blog.html">Blog</a>
             <a href="#contact">Contact</a>
+            <button id="theme-button" type="button" onclick="toggleTheme()">🌙 Dark</button>
+            <button id="secret-button" type="button" onclick="gamerTheme()" title="Geheim thema">🎮</button>
         </div>
+        <p id="theme-message"></p>
     </div>
 
     <div id="overmij" class="introstuk">
