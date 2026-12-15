@@ -131,7 +131,7 @@ let clickCount = 0;
 function lightMode() {
     document.body.style.backgroundColor = "#f1f5f9";
     document.body.style.color = "#0f172a";
-    document.getElementById("main-title").innerHTML = "Goedemorgen! Welkom op mijn portfolio.";
+    document.getElementById("main-title").innerHTML = "Welkom op mijn portfolio.";
     let cards = document.querySelectorAll(".introstuk, .interviewstuk, .kolom, .kaart, .contactstuk");
     for (let i = 0; i < cards.length; i++) {
         cards[i].style.backgroundColor = "#ffffff";
@@ -190,23 +190,23 @@ let headerElement = document.getElementById("header");
 
 if (greetingElement && headerElement) {
     let hour = new Date().getHours();
-    let day = new Date().getDay();
 
-    if (day >= 1 && day <= 5 && hour >= 9 && hour < 15) {
-        greetingElement.innerHTML = "📚 Hé, zou jij nu niet in de les zitten?";
-        headerElement.style.backgroundColor = "#0284c7";
-    } else if (hour < 6) {
-        greetingElement.innerHTML = "😴 Nog wakker? Nog één potje zeker?";
-        headerElement.style.backgroundColor = "#1e293b";
-    } else if (hour < 12) {
-        greetingElement.innerHTML = "🌅 Goedemorgen! Al ontbeten of meteen naar school gerend?";
+    if (hour >= 6 && hour <= 11) {
+        greetingElement.innerHTML = "🌅 Goedemorgen! Al ontbeten of meteen naar de tram gerend?";
         headerElement.style.backgroundColor = "#d97706";
-    } else if (hour < 18) {
-        greetingElement.innerHTML = "☀️ Goedemiddag! Pauze of nog even doorknallen aan code?";
+        greetingElement.style.borderColor = "#fde047";
+    } else if (hour >= 12 && hour <= 17) {
+        greetingElement.innerHTML = "☀️ Goedemiddag! Pauze of nog even doorknallen?";
         headerElement.style.backgroundColor = "#2563eb";
-    } else {
-        greetingElement.innerHTML = "🎮 Goedenavond! Tijd voor een potje met vrienden?";
+        greetingElement.style.borderColor = "#93c5fd";
+    } else if (hour >= 18 && hour <= 23) {
+        greetingElement.innerHTML = "🎮 Goedenavond! Tijd voor een potje?";
         headerElement.style.backgroundColor = "#7c3aed";
+        greetingElement.style.borderColor = "#d8b4fe";
+    } else {
+        greetingElement.innerHTML = '😴 Nog wakker? "Nog een potje" zeker?';
+        headerElement.style.backgroundColor = "#1e293b";
+        greetingElement.style.borderColor = "#38bdf8";
     }
 }
 
